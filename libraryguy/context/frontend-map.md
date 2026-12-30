@@ -111,3 +111,6 @@ List variable names and purpose only. Never put secret values in this file.
 |---|---|---|
 | 2026-12-27 | Recorded backend signup endpoint contract; no UI added | Owner signup |
 | 2026-12-28 | Backend signup test coverage added; frontend and its API contract remain unchanged | Owner signup |
+| 2026-12-30 | Backend signup provider timeout handling updated; frontend routes and API contract unchanged | Owner signup |
+| 2026-12-30 | Backend provider status handling updated; frontend routes and API contract unchanged | Owner signup |
+| 2026-12-30 | Backend provider timeout and status test coverage updated; frontend routes and API contract unchanged | Owner signup |

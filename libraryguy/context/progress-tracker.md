@@ -27,11 +27,15 @@ Update this file after each meaningful implementation change or accepted project
 - Agreed to start with a 30-day trial and subscription direction; device limits are deferred. Subscription billing details remain open.
 - Defined a light, modern, professional UI using design tokens, CSS Modules, Radix UI primitives, and Lucide React.
 - Added deterministic signup controller and Supabase service tests covering normal requests, validation edges, provider failures, and connection errors; corrected password mismatch field mapping to `confirmPassword`.
+- Set finite Supabase signup connect/read timeouts and added a stalled-provider test for the unavailable response mapping.
+- Explicitly map returned non-2xx Supabase responses to unavailable and retain the 400/422 rejection mapping.
+- Removed the unavailable `RestClient.Builder` bean dependency and explicitly selected the property-configured service constructor for Spring injection.
+- Added simulated connection-timeout mapping coverage; retained test coverage for returned non-2xx provider responses.
 
 ## In Progress
 
 - Configure and verify local Supabase email confirmation through Inbucket for the new signup API.
-- Run the new signup test suite when Maven Surefire dependencies are available locally or Maven Central can be reached.
+- Run the signup test suite after adding stalled-provider timeout coverage.
 
 ## Next Up
 

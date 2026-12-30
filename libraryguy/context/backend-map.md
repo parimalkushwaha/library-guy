@@ -91,7 +91,7 @@ Document the public API contract. Include the method, path, authorization, and r
 
 | Service / job | Purpose | Integration class / path | Retry / failure behavior | Configuration variable names |
 |---|---|---|---|---|
-| Supabase Auth | Create email/password owner accounts and send verification email | `auth/service/SupabaseSignupService` | Safe generic client errors; caller may retry | `SUPABASE_URL`, `SUPABASE_ANON_KEY` |
+| Supabase Auth | Create email/password owner accounts and send verification email | `auth/service/SupabaseSignupService` | Uses an explicitly configured `RestClient` request factory with 2-second connect and 3-second response/read timeouts; provider transport failures map to generic unavailable response | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `supabase.auth.connect-timeout`, `supabase.auth.read-timeout` |
 | Tigris | Private student files | TODO | TODO | TODO |
 | TODO | TODO | TODO | TODO | TODO |
 
@@ -102,7 +102,7 @@ List meaningful test classes/suites and what they protect. Update this section w
 | Test class / file | Type | What it verifies | How to run |
 |---|---|---|---|
 | `src/test/java/com/libraryguy/auth/controller/SignupControllerTest.java` | MVC/API | Signup success, request validation, confirmation mismatch, malformed JSON, and generic success messaging | `./mvnw test` |
-| `src/test/java/com/libraryguy/auth/service/SupabaseSignupServiceTest.java` | Service/HTTP boundary | Outgoing signup request, missing key, provider 400/422/500, and connection failure mapping using a local stub server | `./mvnw test` |
+| `src/test/java/com/libraryguy/auth/service/SupabaseSignupServiceTest.java` | Service/HTTP boundary | Outgoing signup request, missing key, provider 400/422/500, returned non-2xx status, simulated connection-timeout exception, connection failure, and stalled response timeout mapping | `./mvnw test` |
 
 ## Environment configuration
 
@@ -117,7 +117,7 @@ List variable names and purpose only. Never put secret values in this file.
 - [ ] Configure local Supabase Auth email confirmations and verify the signup link through Inbucket.
 - [ ] Add sign-in/session handling and JWT verification before implementing protected owner APIs.
 - [ ] Configure production SMTP delivery separately; local Inbucket is for development only.
-- [ ] Full test execution is currently blocked because Maven Surefire dependencies are not cached and network access to Maven Central is unavailable; test sources compiled successfully before Maven reached Surefire.
+- [ ] The signup test could not run on 2026-12-30 because Maven failed to open its artifact lock under the user Maven cache before project resolution; timeout test execution remains unverified.
 
 ## Change log
 
@@ -125,3 +125,7 @@ List variable names and purpose only. Never put secret values in this file.
 |---|---|---|
 | YYYY-MM-DD | Initial template | — |
 | 2026-12-28 | Added signup controller validation and Supabase HTTP boundary tests; mapped password confirmation validation to `confirmPassword` | Owner signup |
+| 2026-12-30 | Added finite Supabase signup connect/read timeouts and stalled-provider unavailable mapping coverage | Owner signup |
+| 2026-12-30 | Explicitly map returned non-2xx provider responses to unavailable while preserving 400/422 rejection handling | Owner signup |
+| 2026-12-30 | Removed the unavailable `RestClient.Builder` bean dependency and explicitly selected the property-configured constructor for Spring injection | Owner signup |
+| 2026-12-30 | Added connection-timeout exception mapping coverage; retained returned non-2xx response test | Owner signup |

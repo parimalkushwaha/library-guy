@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.libraryguy.auth.exception.AuthExceptionHandler;
 import com.libraryguy.auth.service.SupabaseSignupService;
+import java.time.Duration;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -19,7 +20,8 @@ class SignupControllerTest {
 
     @BeforeEach
     void setUp() {
-        SupabaseSignupService signupService = new SupabaseSignupService("http://localhost", "test-key") {
+        SupabaseSignupService signupService = new SupabaseSignupService(
+                "http://localhost", "test-key", Duration.ofSeconds(2), Duration.ofSeconds(3)) {
             @Override
             public void signup(String email, String password) {
                 signupEmail.set(email);

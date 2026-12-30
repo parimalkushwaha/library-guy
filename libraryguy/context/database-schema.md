@@ -4,6 +4,8 @@ Status: **design draft, not implementation SQL**. UUID primary keys are assumed 
 
 Signup API tests exercise only request validation and the Supabase Auth HTTP boundary; they do not read or write application database tables.
 
+The Supabase signup HTTP client uses finite connect/read timeouts and maps all non-2xx provider responses to the existing signup error contract. Tests cover simulated connection timeout exceptions and returned non-2xx responses; these transport safeguards do not change the database schema or signup persistence behavior.
+
 ## Design Principles
 
 - A `business_account` is the billing/ownership group. It owns one or more library branches.
